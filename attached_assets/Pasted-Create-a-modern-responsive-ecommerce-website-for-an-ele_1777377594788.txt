@@ -1,0 +1,996 @@
+Create a modern, responsive ecommerce website for an electronics shop called “Shop254”.
+
+The website should be inspired by the structure and shopping experience of a large Kenyan electronics ecommerce store, but it must use original branding, original copy, original colors, original layout refinements, and must not copy any protected text, images, logos, or exact design assets from any existing website.
+
+BUSINESS DETAILS
+
+Shop name: Shop254
+Industry: Electronics ecommerce
+Location focus: Kenya
+Currency: Kenyan Shillings, displayed as KSh
+Main products: smartphones, laptops, tablets, audio devices, gaming products, accessories, storage devices, smartwatches, cameras, creator equipment, and home electronics
+Target customers: Kenyan online shoppers looking for genuine electronics, competitive prices, delivery, warranties, and easy support
+Tone: trustworthy, energetic, modern, Kenyan, professional, sales-focused
+
+OVERALL DESIGN DIRECTION
+
+Design a clean but busy ecommerce homepage that feels like a serious electronics marketplace. The website should look premium but accessible, optimized for fast browsing, quick product discovery, and high conversion.
+
+Use a bold Shop254 brand identity:
+- Logo text: Shop254
+- Suggested tagline: “Kenya’s Smart Electronics Store”
+- Primary color: deep electric blue or royal blue
+- Accent color: bright orange, neon green, or yellow for offers and CTA buttons
+- Background: light grey or off-white
+- Cards: white with soft shadows and rounded corners
+- Text: dark charcoal
+- Discount labels: red, orange, or green
+- Buttons: high contrast with hover effects
+
+The website must be fully responsive for desktop, tablet, and mobile. On mobile, use a sticky bottom navigation with Home, Categories, Search, Account, and Cart.
+
+PAGE STRUCTURE
+
+1. Top announcement bar
+
+Create a slim top bar above the main header.
+
+Content examples:
+- “Countrywide Delivery Across Kenya”
+- “Same-day delivery available in Nairobi”
+- “Need Help? Call or WhatsApp: 07XX XXX XXX”
+- “Secure Payments | Genuine Products | Warranty Support”
+
+The top bar should feel like a trust and support strip. It can have small icons for delivery, phone, WhatsApp, and secure checkout.
+
+2. Main header
+
+Create a sticky header that remains visible while scrolling.
+
+Header should include:
+- Shop254 logo on the left
+- Large central search bar
+- Search placeholder: “Search phones, laptops, accessories, brands…”
+- Category dropdown next to search
+- Account/Login icon
+- Wishlist icon
+- Compare icon
+- Cart icon with item count and total price
+- WhatsApp quick contact button
+
+The cart area should show:
+- Cart icon
+- “My Cart”
+- “KSh 0”
+- Dropdown preview saying “Your cart is currently empty” when empty
+
+3. Navigation and mega menu
+
+Create a large category navigation system similar to a serious electronics store.
+
+Main menu items:
+- Smartphones
+- Laptops
+- Tablets
+- Accessories
+- Audio
+- Smartwatches
+- Gaming
+- Cameras
+- Storage
+- Home Electronics
+- Brands
+- Deals
+
+Create a mega menu for categories. Each main category should reveal subcategories.
+
+Smartphones:
+- Samsung Phones
+- iPhone
+- Tecno Phones
+- Infinix Phones
+- Xiaomi Phones
+- Redmi Phones
+- Oppo Phones
+- Vivo Phones
+- Google Pixel
+- Nothing Phones
+- OnePlus Phones
+- Nokia Phones
+- Realme Phones
+- Itel Phones
+- Foldable Phones
+- Budget Phones
+- 5G Phones
+
+Laptops:
+- MacBooks
+- HP Laptops
+- Dell Laptops
+- Lenovo Laptops
+- Asus Laptops
+- Acer Laptops
+- Gaming Laptops
+- Business Laptops
+- Student Laptops
+- Laptop Accessories
+
+Tablets:
+- iPads
+- Samsung Galaxy Tabs
+- Kids Tablets
+- Android Tablets
+- Drawing Tablets
+- Tablet Keyboards
+- Tablet Covers
+
+Accessories:
+- Chargers
+- Power Banks
+- Phone Covers
+- Screen Protectors
+- USB Cables
+- Adapters
+- Car Chargers
+- Memory Cards
+- Phone Stands
+- Smart Tags
+- Apple Accessories
+- Samsung Accessories
+
+Audio:
+- Earbuds
+- Headphones
+- Bluetooth Speakers
+- Soundbars
+- Microphones
+- Home Theatre
+- In-Ear Headphones
+- Open-Ear Earbuds
+
+Smartwatches:
+- Apple Watch
+- Samsung Galaxy Watch
+- Smart Bands
+- Fitness Trackers
+- Kids Smartwatches
+
+Gaming:
+- PlayStation Consoles
+- Xbox Consoles
+- Nintendo
+- Gaming Controllers
+- Gaming Headsets
+- PS5 Games
+- Gaming Chairs
+- VR Headsets
+
+Cameras and Creator Gear:
+- Action Cameras
+- Drones
+- Ring Lights
+- Tripods
+- Gimbals
+- Webcams
+- Studio Microphones
+- Content Creator Kits
+
+Storage:
+- Flash Drives
+- Hard Drives
+- SSDs
+- Memory Cards
+- USB Hubs
+
+Home Electronics:
+- Smart TVs
+- TV Boxes
+- Wi-Fi Routers
+- Projectors
+- Smart Home Devices
+- Extension Cables
+
+Brands:
+- Samsung
+- Apple
+- Xiaomi
+- Tecno
+- Infinix
+- Oppo
+- Vivo
+- HP
+- Dell
+- Lenovo
+- JBL
+- Anker
+- Sony
+- Oraimo
+- Google
+- OnePlus
+
+4. Hero section
+
+Create a large homepage hero section with a rotating banner carousel.
+
+Hero banner style:
+- Large promotional cards
+- Product image on one side
+- Offer text on the other
+- Strong call-to-action button
+- Smaller promo cards beside or below the main banner
+
+Hero slide examples:
+
+Slide 1:
+Headline: “Upgrade Your Tech with Shop254”
+Subheadline: “Latest smartphones, laptops, accessories and more — delivered across Kenya.”
+Badge: “New Arrivals”
+CTA: “Shop Now”
+
+Slide 2:
+Headline: “Smartphone Deals Are Live”
+Subheadline: “Save on Samsung, iPhone, Tecno, Infinix, Xiaomi and more.”
+Badge: “Hot Offers”
+CTA: “View Phone Deals”
+
+Slide 3:
+Headline: “Power Your Work and Study”
+Subheadline: “Laptops, tablets, chargers, storage and productivity accessories.”
+Badge: “Work Essentials”
+CTA: “Shop Laptops”
+
+Slide 4:
+Headline: “Gaming & Audio Zone”
+Subheadline: “Consoles, headsets, speakers, controllers and gaming accessories.”
+Badge: “Entertainment Deals”
+CTA: “Explore Gaming”
+
+Add smaller promotional cards:
+- “Same-day Nairobi Delivery”
+- “Genuine Products”
+- “Warranty Support”
+- “Pay on Delivery Available”
+- “Lipa Pole Pole Options”
+
+5. Category showcase section
+
+After the hero, create a grid of featured category cards.
+
+Each card should have:
+- Category image or icon
+- Category title
+- 4 quick links
+- “Shop More” link
+
+Cards:
+
+Smartphones:
+- Samsung Phones
+- iPhone
+- Tecno Phones
+- Xiaomi Phones
+- Shop More
+
+Laptops:
+- MacBooks
+- HP Laptops
+- Dell Laptops
+- Gaming Laptops
+- Shop More
+
+Audio:
+- Earbuds
+- Headphones
+- Speakers
+- Soundbars
+- Shop More
+
+Gaming:
+- PS5 Consoles
+- Controllers
+- Gaming Headsets
+- Games
+- Shop More
+
+Accessories:
+- Chargers
+- Power Banks
+- Phone Covers
+- Screen Protectors
+- Shop More
+
+Smartwatches:
+- Apple Watch
+- Galaxy Watch
+- Smart Bands
+- Fitness Trackers
+- Shop More
+
+Storage:
+- Flash Drives
+- SSDs
+- Hard Drives
+- Memory Cards
+- Shop More
+
+Creator Gear:
+- Ring Lights
+- Tripods
+- Drones
+- Microphones
+- Shop More
+
+6. Promo strip
+
+Add a full-width promotional strip after the categories.
+
+Example:
+“Free Delivery in Nairobi on selected products this week”
+“Countrywide delivery available”
+“Ask about 30-90 day device financing”
+“Call or WhatsApp Shop254 for bulk and corporate orders”
+
+Use bright accent color and include a CTA:
+“View Today’s Offers”
+
+7. Product sections on homepage
+
+Create multiple horizontal product sections. Each section should have a title, short description, “View All” link, and a product carousel/grid.
+
+Product sections:
+
+A. Hot Smartphone Deals
+Products:
+- Samsung Galaxy S Series
+- iPhone models
+- Infinix Hot Series
+- Tecno Camon Series
+- Xiaomi Redmi Note Series
+- Oppo Reno Series
+- Google Pixel Series
+- Nothing Phone Series
+
+B. Laptop Deals
+Products:
+- MacBook Air
+- HP EliteBook
+- Dell Latitude
+- Lenovo ThinkPad
+- Asus Vivobook
+- Acer Aspire
+- Gaming laptops
+- Student laptops
+
+C. Audio Best Sellers
+Products:
+- Wireless earbuds
+- Bluetooth speakers
+- Noise-cancelling headphones
+- Soundbars
+- Microphones
+
+D. Gaming Zone
+Products:
+- PlayStation consoles
+- PS5 games
+- Gaming controllers
+- Gaming headsets
+- Nintendo consoles
+
+E. Accessories Under KSh 5,000
+Products:
+- Chargers
+- Power banks
+- Phone cases
+- Screen protectors
+- USB cables
+- Memory cards
+- Phone stands
+
+F. New Arrivals
+Products:
+- Recently added phones
+- New laptops
+- New smartwatches
+- New audio products
+- New accessories
+
+G. Clearance Deals
+Products:
+- Discounted electronics
+- Open-box items
+- Last-stock accessories
+- Special offers
+
+8. Product card design
+
+Each product card should include:
+- Product image
+- Product title
+- Brand name
+- Price in KSh
+- Original price with strikethrough where applicable
+- Discount badge
+- Status badge such as “New”, “Hot”, “Offer”, “Sold Out”
+- Star rating
+- Wishlist button
+- Compare button
+- Quick view button
+- “Buy Now” button
+- “Add to Cart” button
+- Stock status: “In Stock”, “Low Stock”, or “Sold Out”
+
+Product card hover behavior:
+- Slight lift effect
+- Show quick actions
+- Image zoom
+- CTA button color change
+
+Example product card copy:
+Product: “Samsung Galaxy A55 5G”
+Brand: “Samsung”
+Price: “KSh 45,999”
+Old price: “KSh 49,999”
+Badge: “Offer”
+Button: “Buy Now”
+
+9. Product listing page
+
+Create category listing pages with filters and sorting.
+
+Left sidebar filters:
+- Brand
+- Price range
+- Storage
+- RAM
+- Screen size
+- Battery capacity
+- Color
+- Condition: New / Open Box / Refurbished
+- Availability
+- Rating
+- Warranty
+- Network: 4G / 5G
+- Operating system
+- Processor type for laptops
+- Product category
+
+Sorting options:
+- Latest
+- Popularity
+- Price: Low to High
+- Price: High to Low
+- Best Rated
+- Biggest Discount
+
+Grid options:
+- 2 columns mobile
+- 3 columns tablet
+- 4 or 5 columns desktop
+
+Include breadcrumbs:
+Home > Smartphones > Samsung Phones
+
+10. Product detail page
+
+Create a detailed product page optimized for electronics.
+
+Product page sections:
+- Product image gallery
+- Main product image
+- Thumbnail images
+- Product title
+- Brand
+- Rating and reviews
+- Price
+- Old price
+- Discount
+- Stock status
+- Short description
+- Storage/RAM/color options
+- Quantity selector
+- Add to Cart button
+- Buy Now button
+- WhatsApp order button
+- Add to Wishlist
+- Add to Compare
+- Delivery estimate
+- Warranty information
+- Payment options
+- SKU
+- Category
+- Tags
+
+Tabs:
+- Description
+- Specifications
+- Reviews
+- Delivery & Returns
+- Warranty
+- FAQs
+
+Specifications table examples for phones:
+- Display
+- Processor
+- RAM
+- Storage
+- Main camera
+- Selfie camera
+- Battery
+- Charging
+- Operating system
+- Network
+- SIM
+- Warranty
+
+Specifications table examples for laptops:
+- Processor
+- RAM
+- Storage
+- Display size
+- Graphics
+- Operating system
+- Keyboard
+- Battery
+- Ports
+- Warranty
+
+Add related products:
+- Similar products
+- Frequently bought together
+- Recently viewed
+
+11. Cart page
+
+Cart page should include:
+- Product image
+- Product name
+- Unit price
+- Quantity
+- Subtotal
+- Remove item button
+- Coupon code input
+- Cart totals
+- Delivery estimate
+- Continue shopping button
+- Proceed to checkout button
+
+12. Checkout page
+
+Checkout should be simple and Kenya-friendly.
+
+Fields:
+- Full name
+- Phone number
+- Email address
+- County
+- Town/City
+- Delivery address
+- Order notes
+
+Delivery options:
+- Nairobi same-day delivery
+- Countrywide courier delivery
+- Pickup from Shop254 store
+- Rider delivery
+- Corporate delivery
+
+Payment options:
+- M-Pesa
+- Card payment
+- Bank transfer
+- Pay on delivery where available
+- Lipa Pole Pole / financing option
+
+Checkout trust messages:
+- “Your payment is secure”
+- “We confirm all orders by phone or WhatsApp”
+- “Genuine electronics with warranty”
+
+13. Account area
+
+Create customer account pages:
+- Login
+- Register
+- Forgot password
+- My orders
+- Downloads if needed
+- Addresses
+- Wishlist
+- Compare list
+- Account details
+- Recently viewed products
+
+14. Wishlist and compare
+
+Wishlist:
+- Save favorite products
+- Move item to cart
+- Remove item
+- Share wishlist
+
+Compare:
+- Compare products side by side
+- Compare price, display, battery, camera, storage, RAM, warranty, and ratings
+- Add/remove products easily
+
+15. Trust badges section
+
+Add a trust section near the lower homepage.
+
+Four cards:
+- Countrywide Delivery
+  Text: “Fast delivery to Nairobi, Mombasa, Kisumu, Eldoret, Nakuru and other towns.”
+- Great Prices
+  Text: “Competitive prices on genuine electronics.”
+- Support 24/7
+  Text: “Reach us on call, WhatsApp, email or social media.”
+- Quality Guarantee
+  Text: “Original products with warranty support.”
+
+16. Footer
+
+Create a detailed footer.
+
+Footer columns:
+
+Column 1: Shop254
+- Logo
+- Short description:
+  “Shop254 is your trusted Kenyan electronics store for smartphones, laptops, accessories, audio, gaming gear and smart devices.”
+- Social icons:
+  Facebook
+  Instagram
+  TikTok
+  YouTube
+  X/Twitter
+
+Column 2: Our Company
+- About Us
+- Contact Us
+- Service Center
+- Corporate Sales
+- Privacy Policy
+- Terms and Conditions
+- Shipping and Return Policy
+- Warranty Policy
+
+Column 3: Shop by Category
+- Smartphones
+- Laptops
+- Accessories
+- Audio
+- Gaming
+- Tablets
+- Smartwatches
+- Storage
+
+Column 4: Shop by Brand
+- Samsung
+- Apple
+- Infinix
+- Tecno
+- Xiaomi
+- Oppo
+- JBL
+- Anker
+- HP
+- Lenovo
+
+Column 5: Contact
+- Sales: 07XX XXX XXX
+- WhatsApp: 07XX XXX XXX
+- Email: sales@shop254.co.ke
+- Location: Nairobi, Kenya
+- Opening hours: Mon-Sat, 8:30 AM - 6:30 PM
+
+Footer bottom:
+“© 2026 Shop254. All Rights Reserved.”
+
+17. SEO requirements
+
+Optimize the website for Kenyan ecommerce SEO.
+
+Homepage meta title:
+“Shop254 Kenya | Smartphones, Laptops, Accessories & Electronics”
+
+Homepage meta description:
+“Buy genuine electronics in Kenya at Shop254. Shop smartphones, laptops, tablets, accessories, audio devices, gaming gear and more with countrywide delivery.”
+
+Use SEO-friendly category URLs:
+- /smartphones
+- /laptops
+- /accessories
+- /audio
+- /gaming
+- /tablets
+- /smartwatches
+- /storage
+- /deals
+- /brands/samsung
+- /brands/apple
+
+Product URLs:
+- /product/samsung-galaxy-a55-5g
+- /product/iphone-15-pro-max
+- /product/hp-elitebook-840-g8
+
+Add structured data:
+- Organization schema
+- Product schema
+- Breadcrumb schema
+- Review schema
+- FAQ schema
+
+18. Performance requirements
+
+The website must be fast and optimized.
+
+Requirements:
+- Lazy-load images
+- Use WebP images
+- Minify CSS and JavaScript
+- Optimize product image sizes
+- Use caching
+- Mobile-first responsive design
+- Fast search suggestions
+- Avoid layout shift
+- Lighthouse target:
+  Performance 90+
+  Accessibility 90+
+  Best Practices 90+
+  SEO 90+
+
+19. Accessibility requirements
+
+Make the website accessible.
+
+Requirements:
+- Proper heading hierarchy
+- Keyboard navigation
+- Visible focus states
+- Alt text for all product images
+- High color contrast
+- ARIA labels for icons
+- Clear form labels
+- Error messages for forms
+- Screen-reader-friendly cart and checkout
+
+20. Functional requirements
+
+The website should include:
+- Product search
+- Live search suggestions
+- Category filtering
+- Brand filtering
+- Price filtering
+- Product sorting
+- Cart
+- Checkout
+- Wishlist
+- Compare
+- Customer account
+- Order tracking
+- Product reviews
+- Coupon codes
+- Flash sale countdown
+- Recently viewed products
+- Related products
+- WhatsApp order button
+- Newsletter signup
+- Admin product management
+- Inventory status
+- Product badges
+- Blog or buying guides section
+
+21. Homepage content layout order
+
+Use this exact homepage flow:
+
+1. Top announcement bar
+2. Sticky header with logo, search, account, wishlist, compare, cart
+3. Mega menu navigation
+4. Hero carousel with promo cards
+5. Featured category cards
+6. Promo strip
+7. Hot Smartphone Deals
+8. Laptop Deals
+9. Audio Best Sellers
+10. Gaming Zone
+11. Accessories Under KSh 5,000
+12. New Arrivals
+13. Clearance Deals
+14. Brand logo carousel
+15. Trust badges
+16. Newsletter signup
+17. Footer
+
+22. Brand carousel
+
+Add a horizontal brand carousel with logos or text badges:
+- Samsung
+- Apple
+- Xiaomi
+- Tecno
+- Infinix
+- Oppo
+- Vivo
+- HP
+- Dell
+- Lenovo
+- JBL
+- Anker
+- Sony
+- Oraimo
+- Google
+- OnePlus
+
+23. Newsletter section
+
+Create a newsletter signup block.
+
+Headline:
+“Get Shop254 Deals First”
+
+Text:
+“Subscribe for new arrivals, flash sales, phone deals, laptop offers and exclusive discounts.”
+
+Fields:
+- Email address
+- Phone number optional
+
+Button:
+“Subscribe”
+
+24. Blog / buying guide section
+
+Add a section for ecommerce content marketing.
+
+Example articles:
+- “Best Phones Under KSh 20,000 in Kenya”
+- “How to Choose the Right Laptop for School or Work”
+- “iPhone vs Samsung: Which Should You Buy?”
+- “Best Power Banks for Daily Use”
+- “How to Check if a Phone is Original”
+
+25. Sample product data
+
+Use sample products for the first version.
+
+Smartphones:
+- Samsung Galaxy A55 5G — KSh 45,999
+- iPhone 15 Pro Max — KSh 165,000
+- Tecno Camon 30 — KSh 28,999
+- Infinix Note 40 Pro — KSh 32,999
+- Xiaomi Redmi Note 13 Pro — KSh 36,500
+- Oppo Reno 11 — KSh 49,999
+
+Laptops:
+- MacBook Air M2 — KSh 139,999
+- HP EliteBook 840 G8 — KSh 58,999
+- Dell Latitude 5420 — KSh 52,999
+- Lenovo ThinkPad T14 — KSh 64,999
+- Asus Vivobook 15 — KSh 69,999
+
+Accessories:
+- Anker 20,000mAh Power Bank — KSh 7,499
+- Samsung 25W Charger — KSh 2,999
+- iPhone USB-C Cable — KSh 1,999
+- Tempered Glass Protector — KSh 799
+- Oraimo Wireless Earbuds — KSh 3,999
+
+Gaming:
+- PlayStation 5 Slim — KSh 84,999
+- DualSense Controller — KSh 10,999
+- Gaming Headset — KSh 4,999
+- PS5 Game Disc — KSh 7,999
+
+Audio:
+- JBL Bluetooth Speaker — KSh 12,999
+- Sony Wireless Headphones — KSh 18,999
+- Oraimo Earbuds — KSh 3,999
+- Soundbar System — KSh 24,999
+
+26. Visual style details
+
+Use:
+- Large product cards
+- Rounded category tiles
+- Bright sale badges
+- Clean white backgrounds
+- Subtle grey page background
+- Sticky header
+- Hover animations
+- Carousel arrows
+- Mobile hamburger menu
+- Icon-based trust badges
+- Clear CTA buttons
+- Product badges like New, Hot, Offer, Sold Out
+- Kenyan ecommerce feel with M-Pesa and delivery emphasis
+
+Do not:
+- Copy the original website’s logo
+- Copy exact images
+- Copy exact proprietary text
+- Copy exact footer contact details
+- Use another shop’s brand name
+- Use fake claims like “authorized dealer” unless Shop254 is actually authorized
+- Use real customer reviews unless provided
+
+27. Technology suggestion
+
+Build using one of these options:
+
+Option A: WordPress + WooCommerce
+Best for easy admin management, product uploads, payments, categories, coupons, and SEO.
+
+Option B: Next.js ecommerce frontend
+Best for high performance, custom design, modern UI, and scalability.
+
+Option C: Shopify
+Best for quick launch, payments, inventory, and hosted ecommerce.
+
+If building custom, use:
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Headless CMS or ecommerce backend
+- PostgreSQL or suitable database
+- M-Pesa integration
+- Search with instant suggestions
+- Admin dashboard for products, orders, inventory, banners, coupons, and categories
+
+28. Admin dashboard requirements
+
+Create an admin dashboard where Shop254 staff can:
+- Add/edit/delete products
+- Upload product images
+- Manage categories
+- Manage brands
+- Set prices and discounts
+- Add product badges
+- Manage stock
+- View orders
+- Update order status
+- Manage customers
+- Create coupons
+- Edit homepage banners
+- Manage featured products
+- Manage blog posts
+- View sales reports
+
+29. Payment and delivery integration
+
+Include placeholders or actual integration support for:
+- M-Pesa STK Push
+- Card payments
+- Bank transfer
+- Pay on delivery
+- Pickup option
+- Nairobi rider delivery
+- Countrywide courier delivery
+
+30. Final goal
+
+The final website should feel like a trusted Kenyan electronics ecommerce store for Shop254. It should make it easy for customers to discover products, compare prices, view deals, contact support, order through cart or WhatsApp, and complete checkout with Kenyan payment and delivery options.
+
+Deliverables:
+- Homepage
+- Category page
+- Product detail page
+- Cart page
+- Checkout page
+- Account pages
+- Wishlist page
+- Compare page
+- Blog page
+- Contact page
+- About page
+- Shipping and returns page
+- Warranty policy page
+- Admin dashboard
+- Fully responsive design
+- SEO optimized structure
+- Fast-loading ecommerce interface
+
+in the website integrate google sign in to create an account in the website for the users to use so add a sign up/sign in feature. Also integrate an Ai assistant that will be available in the website to enable the users to ask anything about our website including what we have in stock and everything else. ALso integrate M-pesa payment method in my website a second method of purchasing besides WhatsApp method that will provide a way where the user will be able to type in their number and pay for the product but it will be linked to my mpesa number which is 0116210895 when the user types in the number it will send an STk push for them to type in their pin to pay for the product selected.In the admin page fix the add product button when clicked it should provide a pop up for me to add details of the product instead when i click it its not showing anything fix it . in the bulk import section add a feature that will allow me to add product regardless if the list isn't complete or has an error allow it to be added by force it should stop validating it first it should allow the data to be in then i'll validate myself . in the admin user section allow me to create admin accounts for accessing the admin portal instead of email and password it should ask for mobile number and password for log in for now make this the main admin log in number will be 0750091877 and the password will be Arafat6r1. Also add a cart for users during shoping and add cart symbol at the top. Also add a feature button for switching btwn languages and currency of the website 
