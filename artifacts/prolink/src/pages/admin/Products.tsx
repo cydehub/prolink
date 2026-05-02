@@ -12,8 +12,8 @@ import {
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useProducts } from "@/contexts/ProductsContext";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 import { useToast } from "@/hooks/use-toast";
-import { categories, brands as allBrands } from "@/data/categories";
 import { Product } from "@/data/products";
 
 const blankSpec = (name: string) => ({
@@ -47,7 +47,8 @@ const placeholderImage = (label: string) => {
 };
 
 export const AdminProductsPage = () => {
-  const { products, addProduct, updateProduct, deleteProduct } = useProducts();
+  const { products, addProduct, updateProduct, removeProduct } = useProducts();
+  const { categories, brands: allBrands } = useStoreContent();
   const { formatPrice } = useAppSettings();
   const { toast } = useToast();
   const [search, setSearch] = useState("");
@@ -140,7 +141,7 @@ export const AdminProductsPage = () => {
       tags,
     };
     if (editing) {
-      updateProduct(data);
+      updateProduct(data.id, data);
       toast({ title: "Product updated", description: data.name });
     } else {
       addProduct(data);
@@ -151,7 +152,7 @@ export const AdminProductsPage = () => {
 
   const remove = (p: Product) => {
     if (confirm(`Delete "${p.name}"? This cannot be undone.`)) {
-      deleteProduct(p.id);
+      removeProduct(p.id);
       toast({ title: "Product deleted" });
     }
   };

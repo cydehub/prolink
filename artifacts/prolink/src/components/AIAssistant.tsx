@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useProducts } from "@/contexts/ProductsContext";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 interface ChatMessage {
   role: "bot" | "user";
@@ -24,6 +25,7 @@ const containsAny = (text: string, words: string[]) =>
 export const AIAssistant = () => {
   const { products } = useProducts();
   const { formatPrice } = useAppSettings();
+  const { profile } = useStoreContent();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -39,31 +41,43 @@ export const AIAssistant = () => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, open]);
 
+  const analyzeIntent = (q: string) => {
+    if (containsAny(q, ["deliver", "shipping", "courier", "ship to", "delivery"])) return "delivery";
+    if (containsAny(q, ["pay", "payment", "how to pay", "mpesa", "m-pesa", "card", "visa"])) return "payment";
+    if (containsAny(q, ["warranty", "guarantee", "return"])) return "warranty";
+    if (containsAny(q, ["contact", "phone number", "call you", "whatsapp", "support"])) return "contact";
+    if (containsAny(q, ["deal", "discount", "offer", "punguzo", "sale"])) return "deals";
+    if (containsAny(q, ["hello", "hi", "habari", "hey", "jambo", "mambo"])) return "greeting";
+    return "product";
+  };
+
   const respond = (raw: string) => {
     const q = raw.trim().toLowerCase();
     if (!q) return "Please type a question.";
+    const intent = analyzeIntent(q);
+    const analysis = `I understood your request as: ${intent}.`;
 
     if (containsAny(q, ["hello", "hi", "habari", "hey", "jambo", "mambo"])) {
-      return "Hi there! How can I help you today? You can ask me about prices, stock, delivery, payment or warranty.";
+      return `${analysis}\nHi there! How can I help you today? You can ask me about prices, stock, delivery, payment or warranty.`;
     }
-    if (containsAny(q, ["thank", "asante"])) return "You're welcome. Karibu sana!";
+    if (containsAny(q, ["thank", "asante"])) return `${analysis}\nYou're welcome. Karibu sana!`;
 
     if (containsAny(q, ["deliver", "shipping", "courier", "ship to", "delivery"])) {
-      return "We deliver countrywide. Same-day delivery within Nairobi for orders placed before 2 PM. Major towns: 1-2 days. Other areas: 2-4 days via G4S, Wells Fargo or Modern Coast couriers.";
+      return `${analysis}\nWe deliver countrywide. Same-day delivery within Nairobi for orders placed before 2 PM. Major towns: 1-2 days. Other areas: 2-4 days via G4S, Wells Fargo or Modern Coast couriers.`;
     }
     if (containsAny(q, ["pay", "payment", "how to pay", "mpesa", "m-pesa", "card", "visa"])) {
-      return "We accept M-Pesa STK Push (paybill 0116210895), Visa/Mastercard, bank transfer and pay-on-delivery in Nairobi. M-Pesa is the most popular and instant.";
+      return `${analysis}\nWe accept M-Pesa STK Push (merchant ${profile.mpesaMerchant}), Visa/Mastercard, bank transfer and pay-on-delivery in Nairobi. M-Pesa is the most popular and instant.`;
     }
     if (containsAny(q, ["warranty", "guarantee", "return"])) {
-      return "All products come with manufacturer warranty (typically 1 year). 7-day return policy on unopened items. Faulty items can be returned within 14 days. See our Warranty page for details.";
+      return `${analysis}\nAll products come with manufacturer warranty (typically 1 year). 7-day return policy on unopened items. Faulty items can be returned within 14 days. See our Warranty page for details.`;
     }
     if (containsAny(q, ["contact", "phone number", "call you", "whatsapp", "support"])) {
-      return "Reach us on WhatsApp/Call: 0712 345 678. Email: sales@prolink.co.ke. Mon-Sat 8:30 AM - 6:30 PM. Located in Nairobi, Kenya.";
+      return `${analysis}\nReach us on WhatsApp/Call: ${profile.phone}. Email: ${profile.salesEmail}. Mon-Sat 8:30 AM - 6:30 PM. Located in Nairobi, Kenya.`;
     }
     if (containsAny(q, ["deal", "discount", "offer", "punguzo", "sale"])) {
       const offers = products.filter((p) => p.badge === "Offer" || p.oldPrice).slice(0, 5);
-      if (!offers.length) return "Check our Deals page for the latest offers.";
-      return "Here are some current deals:\n" + offers.map((p) => `• ${p.name} — ${formatPrice(p.price)}${p.oldPrice ? ` (was ${formatPrice(p.oldPrice)})` : ""}`).join("\n");
+      if (!offers.length) return `${analysis}\nCheck our Deals page for the latest offers.`;
+      return `${analysis}\nHere are some current deals:\n` + offers.map((p) => `• ${p.name} — ${formatPrice(p.price)}${p.oldPrice ? ` (was ${formatPrice(p.oldPrice)})` : ""}`).join("\n");
     }
 
     // category browsing
@@ -87,18 +101,18 @@ export const AIAssistant = () => {
         pool = pool.filter((p) => p.price <= limit);
       }
       pool = pool.slice(0, 5);
-      if (!pool.length) return `Sorry, no ${matchedCat}s match that. Try our search bar or browse the category.`;
-      return `Here are some ${matchedCat}s I found:\n` + pool.map((p) => `• ${p.name} — ${formatPrice(p.price)} (${p.stock > 0 ? "in stock" : "out of stock"})`).join("\n");
+      if (!pool.length) return `${analysis}\nSorry, no ${matchedCat}s match that. Try our search bar or browse the category.`;
+      return `${analysis}\nHere are some ${matchedCat}s I found:\n` + pool.map((p) => `• ${p.name} — ${formatPrice(p.price)} (${p.stock > 0 ? "in stock" : "out of stock"})`).join("\n");
     }
 
     const found = products.filter(
       (p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || (p.tags?.some((t) => q.includes(t.toLowerCase())) ?? false),
     ).slice(0, 4);
     if (found.length) {
-      return "Yes, here is what I have:\n" + found.map((p) => `• ${p.name} — ${formatPrice(p.price)} (${p.stock > 0 ? `${p.stock} in stock` : "out of stock"})`).join("\n");
+      return `${analysis}\nYes, here is what I have:\n` + found.map((p) => `• ${p.name} — ${formatPrice(p.price)} (${p.stock > 0 ? `${p.stock} in stock` : "out of stock"})`).join("\n");
     }
 
-    return "I'm not sure I understood that. Try asking about a specific product, category, delivery, payment, or warranty. Or WhatsApp us on 0712 345 678 for personal help.";
+    return `${analysis}\nI'm not sure I understood that. Try asking about a specific product, category, delivery, payment, or warranty. Or WhatsApp us on ${profile.phone} for personal help.`;
   };
 
   const send = (text: string) => {

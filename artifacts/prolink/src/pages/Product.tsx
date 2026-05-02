@@ -12,6 +12,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useWishlist } from "@/contexts/WishlistContext";
 import { useCompare } from "@/contexts/CompareContext";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 import { useToast } from "@/hooks/use-toast";
 import { ProductCard } from "@/components/product/ProductCard";
 import { MpesaDialog } from "@/components/MpesaDialog";
@@ -25,9 +26,9 @@ export const ProductPage = () => {
   const { toggle: toggleWish, has: hasWish } = useWishlist();
   const { toggle: toggleCompare, has: hasCompare } = useCompare();
   const { formatPrice } = useAppSettings();
+  const { profile } = useStoreContent();
   const { toast } = useToast();
 
-  const [activeImage, setActiveImage] = useState(0);
   const [qty, setQty] = useState(1);
   const [variant, setVariant] = useState<Record<string, string>>({});
   const [mpesaOpen, setMpesaOpen] = useState(false);
@@ -45,7 +46,7 @@ export const ProductPage = () => {
   const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 5);
   const total = product.price * qty;
 
-  const whatsapp = `https://wa.me/254712345678?text=${encodeURIComponent(`Hi Prolink, I would like to order: ${product.name} - ${formatPrice(product.price)} (SKU: ${product.sku})`)}`;
+  const whatsapp = `https://wa.me/${profile.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${profile.storeName}, I would like to order: ${product.name} - ${formatPrice(product.price)} (SKU: ${product.sku})`)}`;
 
   return (
     <div className="container mx-auto px-4 py-6">
@@ -61,18 +62,7 @@ export const ProductPage = () => {
         {/* Gallery */}
         <div>
           <div className="aspect-square rounded-2xl overflow-hidden product-img mb-3 border border-card-border">
-            <img src={product.images[activeImage]} alt={product.name} className="w-full h-full object-cover" />
-          </div>
-          <div className="grid grid-cols-5 gap-2">
-            {product.images.map((src, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveImage(i)}
-                className={`aspect-square rounded-lg overflow-hidden border-2 product-img ${i === activeImage ? "border-primary" : "border-transparent"}`}
-              >
-                <img src={src} alt="" className="w-full h-full object-cover" />
-              </button>
-            ))}
+            <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" />
           </div>
         </div>
 
@@ -182,7 +172,7 @@ export const ProductPage = () => {
 
           <div className="rounded-xl bg-muted/40 border p-4 text-sm space-y-1">
             <div className="font-bold mb-1">Payment options</div>
-            <div className="flex items-center gap-2 text-muted-foreground"><Smartphone className="h-3.5 w-3.5" /> M-Pesa STK Push to <strong>0116210895</strong></div>
+            <div className="flex items-center gap-2 text-muted-foreground"><Smartphone className="h-3.5 w-3.5" /> M-Pesa STK Push to <strong>{profile.mpesaMerchant}</strong></div>
             <div className="flex items-center gap-2 text-muted-foreground"><CreditCard className="h-3.5 w-3.5" /> Visa, Mastercard, Bank transfer</div>
             <div className="flex items-center gap-2 text-muted-foreground"><Phone className="h-3.5 w-3.5" /> Pay on delivery (Nairobi)</div>
           </div>

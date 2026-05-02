@@ -14,7 +14,7 @@ import { useWishlist } from "@/contexts/WishlistContext";
 import { useCompare } from "@/contexts/CompareContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
-import { categories } from "@/data/categories";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 import { AnnouncementBar } from "./AnnouncementBar";
 import { MegaMenu } from "./MegaMenu";
 import { SearchBar } from "./SearchBar";
@@ -27,6 +27,7 @@ export const Header = () => {
   const { count: compareCount } = useCompare();
   const { user, isAuthenticated, logout } = useAuth();
   const { language, setLanguage, currency, setCurrency, t, formatPrice } = useAppSettings();
+  const { categories, profile } = useStoreContent();
   const [, setLocation] = useLocation();
 
   return (
@@ -35,10 +36,10 @@ export const Header = () => {
       <div className="container mx-auto px-4 py-3 flex items-center gap-4">
         <Link href="/" className="flex items-center gap-2 shrink-0">
           <div className="w-9 h-9 rounded-xl gradient-hero flex items-center justify-center text-white font-extrabold font-display">
-            P
+            {profile.logoText || "P"}
           </div>
           <div className="leading-tight">
-            <div className="font-display text-xl font-extrabold tracking-tight">Prolink</div>
+            <div className="font-display text-xl font-extrabold tracking-tight">{profile.storeName}</div>
             <div className="text-[10px] text-muted-foreground -mt-0.5">{t("footer.tagline")}</div>
           </div>
         </Link>
@@ -163,7 +164,6 @@ export const Header = () => {
                   <Link href="/blog" onClick={() => setMobileOpen(false)} className="block py-2">Blog</Link>
                   <Link href="/about" onClick={() => setMobileOpen(false)} className="block py-2">About</Link>
                   <Link href="/contact" onClick={() => setMobileOpen(false)} className="block py-2">Contact</Link>
-                  <Link href="/admin/login" onClick={() => setMobileOpen(false)} className="block py-2">Admin</Link>
                 </div>
               </nav>
             </SheetContent>
@@ -196,7 +196,7 @@ export const Header = () => {
           <Link href="/blog" className="px-3 h-full inline-flex items-center hover-elevate rounded-md text-sm font-medium">{t("nav.blog")}</Link>
           <div className="ml-auto flex items-center gap-3 text-xs text-muted-foreground">
             <Phone className="h-3.5 w-3.5" />
-            <a href="tel:+254712345678" className="font-medium text-foreground hover:text-primary">0712 345 678</a>
+            <a href={`tel:${profile.whatsapp}`} className="font-medium text-foreground hover:text-primary">{profile.phone}</a>
           </div>
         </div>
         {megaOpen && (

@@ -6,37 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ProductSection } from "@/components/product/ProductSection";
 import { useProducts } from "@/contexts/ProductsContext";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
-import { categories, brands } from "@/data/categories";
-
-const heroSlides = [
-  {
-    badge: "New Arrival",
-    title: "iPhone 15 Pro Max",
-    subtitle: "Forged in titanium. Powered by A17 Pro.",
-    cta: "Shop iPhones",
-    href: "/category/smartphones?sub=iphone",
-    bg: "linear-gradient(135deg, hsl(226 76% 48%) 0%, hsl(240 76% 30%) 100%)",
-    image: "iPhone 15 Pro Max",
-  },
-  {
-    badge: "Hot Deal",
-    title: "MacBook Air M2",
-    subtitle: "Save KSh 20,000 — limited time only.",
-    cta: "Grab the deal",
-    href: "/product/macbook-air-m2",
-    bg: "linear-gradient(135deg, hsl(28 96% 54%) 0%, hsl(14 96% 40%) 100%)",
-    image: "MacBook Air M2",
-  },
-  {
-    badge: "Gaming Zone",
-    title: "PlayStation 5 Slim",
-    subtitle: "Stunning games. Lightning-fast SSD.",
-    cta: "Enter Gaming",
-    href: "/category/gaming",
-    bg: "linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(226 76% 48%) 100%)",
-    image: "PlayStation 5 Slim",
-  },
-];
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 const heroSvg = (label: string) => {
   const enc = encodeURIComponent(
@@ -48,12 +18,15 @@ const heroSvg = (label: string) => {
 export const HomePage = () => {
   const { products } = useProducts();
   const { t } = useAppSettings();
+  const { categories, brands, banners, profile } = useStoreContent();
   const [slide, setSlide] = useState(0);
 
   useEffect(() => {
-    const i = setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 6000);
+    const i = setInterval(() => setSlide((s) => (s + 1) % Math.max(1, banners.length)), 6000);
     return () => clearInterval(i);
-  }, []);
+  }, [banners.length]);
+
+  const heroSlides = banners.length ? banners : [];
 
   const phones = products.filter((p) => p.category === "smartphones");
   const laptops = products.filter((p) => p.category === "laptops");
@@ -62,6 +35,8 @@ export const HomePage = () => {
   const accessories = products.filter((p) => p.category === "accessories" && p.price < 5000);
   const newArrivals = Array.from(new Map([...products.filter((p) => p.badge === "New"), ...products.slice(0, 8)].map((p) => [p.id, p])).values()).slice(0, 10);
   const clearance = products.filter((p) => p.oldPrice).sort((a, b) => (b.oldPrice! - b.price) - (a.oldPrice! - a.price));
+
+  if (!heroSlides.length) return null;
 
   return (
     <div>
@@ -184,7 +159,7 @@ export const HomePage = () => {
               <Link href="/category/smartphones">
                 <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-bold">Start Shopping</Button>
               </Link>
-              <a href="https://wa.me/254712345678" target="_blank" rel="noopener noreferrer">
+              <a href={`https://wa.me/${profile.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">
                 <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 hover:text-white">
                   Order on WhatsApp
                 </Button>

@@ -3,9 +3,11 @@ import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Twitter, Youtube } fro
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 export const Footer = () => {
   const { toast } = useToast();
+  const { profile } = useStoreContent();
   const subscribe = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const input = (e.currentTarget.elements.namedItem("email") as HTMLInputElement)?.value;
@@ -38,16 +40,16 @@ export const Footer = () => {
       <div className="container mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-5 gap-8">
         <div className="col-span-2">
           <Link href="/" className="flex items-center gap-2 mb-4">
-            <div className="w-9 h-9 rounded-xl gradient-hero flex items-center justify-center text-white font-extrabold font-display">P</div>
-            <span className="font-display text-xl font-extrabold text-white">Prolink</span>
+            <div className="w-9 h-9 rounded-xl gradient-hero flex items-center justify-center text-white font-extrabold font-display">{profile.logoText || "P"}</div>
+            <span className="font-display text-xl font-extrabold text-white">{profile.storeName}</span>
           </Link>
           <p className="text-sm text-sidebar-foreground/75 mb-4 max-w-sm">
             Kenya's smart electronics store. Genuine products, countrywide delivery, M-Pesa payments and warranty support.
           </p>
           <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-accent" /> Nairobi, Kenya</li>
-            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-accent" /> 0712 345 678</li>
-            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-accent" /> sales@prolink.co.ke</li>
+            <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-accent" /> {profile.address}</li>
+            <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-accent" /> {profile.phone}</li>
+            <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-accent" /> {profile.salesEmail}</li>
             <li className="flex items-center gap-2"><Clock className="h-4 w-4 text-accent" /> Mon-Sat, 8:30 AM - 6:30 PM</li>
           </ul>
           <div className="flex gap-2 mt-4">

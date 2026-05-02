@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 export const AboutPage = () => (
   <div className="container mx-auto px-4 py-8 max-w-4xl">
@@ -28,6 +29,7 @@ export const AboutPage = () => (
 
 export const ContactPage = () => {
   const { toast } = useToast();
+  const { profile } = useStoreContent();
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Contact Us</h1>
@@ -35,9 +37,9 @@ export const ContactPage = () => {
       <div className="grid lg:grid-cols-2 gap-8">
         <div className="space-y-3">
           {[
-            { icon: MapPin, title: "Visit our shop", v: "Tom Mboya Street, Nairobi CBD, Kenya" },
-            { icon: Phone, title: "Call or WhatsApp", v: "+254 712 345 678" },
-            { icon: Mail, title: "Email us", v: "sales@prolink.co.ke" },
+            { icon: MapPin, title: "Visit our shop", v: profile.address },
+            { icon: Phone, title: "Call or WhatsApp", v: profile.phone },
+            { icon: Mail, title: "Email us", v: profile.salesEmail },
             { icon: Clock, title: "Opening hours", v: "Mon-Sat 8:30 AM - 6:30 PM · Sun 10 AM - 4 PM" },
           ].map(({ icon: Icon, title, v }) => (
             <div key={title} className="flex items-start gap-3 p-4 bg-card border rounded-2xl">
@@ -71,6 +73,12 @@ const SimplePage = ({ title, children }: { title: string; children: React.ReactN
 );
 
 export const ShippingPage = () => (
+  <ShippingContent />
+);
+
+const ShippingContent = () => {
+  const { profile } = useStoreContent();
+  return (
   <SimplePage title="Shipping & Delivery">
     <div className="grid sm:grid-cols-3 gap-3 not-prose mb-6">
       <div className="p-4 bg-card border rounded-xl"><Truck className="h-5 w-5 text-primary mb-2" /><div className="font-bold">Same-day Nairobi</div><div className="text-sm text-muted-foreground">Order before 2 PM</div></div>
@@ -86,11 +94,18 @@ export const ShippingPage = () => (
     <h2>Couriers we use</h2>
     <p>G4S Courier, Wells Fargo, Modern Coast Courier, Sendy and selected boda boda partners for last-mile in Nairobi.</p>
     <h2>Order tracking</h2>
-    <p>You will receive an SMS with tracking details once your order is dispatched. Reach our team on WhatsApp 0712 345 678 for live updates.</p>
+    <p>You will receive an SMS with tracking details once your order is dispatched. Reach our team on WhatsApp {profile.phone} for live updates.</p>
   </SimplePage>
 );
+};
 
 export const WarrantyPage = () => (
+  <WarrantyContent />
+);
+
+const WarrantyContent = () => {
+  const { profile } = useStoreContent();
+  return (
   <SimplePage title="Warranty & Returns">
     <div className="grid sm:grid-cols-3 gap-3 not-prose mb-6">
       <div className="p-4 bg-card border rounded-xl"><Shield className="h-5 w-5 text-primary mb-2" /><div className="font-bold">Manufacturer warranty</div><div className="text-sm text-muted-foreground">Typically 12 months</div></div>
@@ -101,7 +116,7 @@ export const WarrantyPage = () => (
     <p>All products sold by Prolink are 100% genuine and come with manufacturer warranty (typically 12 months unless stated otherwise). Warranty covers manufacturing defects but not physical damage, water damage or unauthorized modifications.</p>
     <h2>How to claim</h2>
     <ol>
-      <li>Contact us on WhatsApp 0712 345 678 with your order number and a description of the issue.</li>
+      <li>Contact us on WhatsApp {profile.phone} with your order number and a description of the issue.</li>
       <li>We will book a slot at our Nairobi service centre or arrange courier collection.</li>
       <li>Diagnosis: 24-48 hours. Repair or replacement: 1-7 days depending on parts.</li>
     </ol>
@@ -109,8 +124,15 @@ export const WarrantyPage = () => (
     <p>Items can be returned within 7 days if unopened and in original packaging. Faulty items can be returned within 14 days. Refunds are processed via M-Pesa or bank transfer within 3-5 business days.</p>
   </SimplePage>
 );
+};
 
 export const PrivacyPage = () => (
+  <PrivacyContent />
+);
+
+const PrivacyContent = () => {
+  const { profile } = useStoreContent();
+  return (
   <SimplePage title="Privacy Policy">
     <p>Last updated: April 28, 2026.</p>
     <p>Prolink respects your privacy and is committed to protecting your personal data. This policy explains how we collect, use and safeguard your information when you use our website.</p>
@@ -125,9 +147,10 @@ export const PrivacyPage = () => (
     <h2>Sharing</h2>
     <p>We share data only with delivery couriers, payment processors and as required by Kenyan law.</p>
     <h2>Your rights</h2>
-    <p>You can request access, correction or deletion of your data by emailing privacy@prolink.co.ke.</p>
+    <p>You can request access, correction or deletion of your data by emailing {profile.salesEmail}.</p>
   </SimplePage>
 );
+};
 
 export const TermsPage = () => (
   <SimplePage title="Terms of Service">

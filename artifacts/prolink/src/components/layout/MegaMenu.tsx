@@ -1,12 +1,13 @@
 import { Link } from "wouter";
 import * as Lucide from "lucide-react";
-import { categories } from "@/data/categories";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 interface MegaMenuProps {
   onClose: () => void;
 }
 
 export const MegaMenu = ({ onClose }: MegaMenuProps) => {
+  const { categories } = useStoreContent();
   return (
     <div className="absolute left-0 right-0 top-full bg-popover border-b border-border shadow-2xl z-50">
       <div className="container mx-auto px-4 py-6">

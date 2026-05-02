@@ -20,6 +20,7 @@ interface AdminAuthContextValue {
   logout: () => void;
   createAdmin: (data: { name: string; phone: string; password: string; role?: AdminUser["role"] }) => { ok: true } | { ok: false; error: string };
   removeAdmin: (id: string) => void;
+  updatePassword: (id: string, currentPassword: string, nextPassword: string) => { ok: true } | { ok: false; error: string };
 }
 
 const AdminAuthContext = createContext<AdminAuthContextValue | null>(null);
@@ -116,6 +117,21 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
     setAllAdmins((prev) => prev.filter((a) => a.id !== id));
   };
 
+  const updatePassword: AdminAuthContextValue["updatePassword"] = (id, currentPassword, nextPassword) => {
+    if (!nextPassword || nextPassword.length < 4) {
+      return { ok: false, error: "New password must be at least 4 characters." };
+    }
+    const target = allAdmins.find((a) => a.id === id);
+    if (!target) return { ok: false, error: "Admin account not found." };
+    if (target.password !== currentPassword) {
+      return { ok: false, error: "Current password is incorrect." };
+    }
+    setAllAdmins((prev) =>
+      prev.map((a) => (a.id === id ? { ...a, password: nextPassword } : a)),
+    );
+    return { ok: true };
+  };
+
   const adminsPublic = allAdmins.map(({ password: _pw, ...rest }) => rest);
 
   return (
@@ -128,6 +144,7 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
         logout,
         createAdmin,
         removeAdmin,
+        updatePassword,
       }}
     >
       {children}

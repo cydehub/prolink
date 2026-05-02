@@ -11,7 +11,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { ProductCard } from "@/components/product/ProductCard";
 import { useProducts } from "@/contexts/ProductsContext";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
-import { categories } from "@/data/categories";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 const sortOptions = [
   { value: "popular", label: "Most Popular" },
@@ -29,6 +29,7 @@ export const CategoryPage = () => {
   const slug = params?.slug || "";
   const { products } = useProducts();
   const { formatPrice } = useAppSettings();
+  const { categories } = useStoreContent();
 
   const category = categories.find((c) => c.slug === slug);
   const allInCat = useMemo(() => products.filter((p) => p.category === slug), [products, slug]);

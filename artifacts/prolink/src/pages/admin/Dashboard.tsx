@@ -126,7 +126,7 @@ export const AdminDashboard = () => {
                 <div key={o.id} className="flex items-center justify-between p-3 hover-elevate rounded-lg border">
                   <div className="min-w-0">
                     <div className="font-mono text-xs font-bold">{o.id}</div>
-                    <div className="text-xs text-muted-foreground truncate">{o.customer.fullName} · {o.items.length} items</div>
+                    <div className="text-xs text-muted-foreground truncate">{o.customer.name} · {o.items.length} items</div>
                   </div>
                   <div className="font-bold text-sm">{formatPrice(o.total)}</div>
                 </div>

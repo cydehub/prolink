@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
-import { Loader2, Check, Smartphone, Shield } from "lucide-react";
+import { Loader2, Check, Smartphone, Shield, AlertTriangle } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
-
-export const MERCHANT_NUMBER = "0116210895";
-export const MERCHANT_NAME = "Prolink Merchant";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 interface Props {
   open: boolean;
@@ -16,44 +14,69 @@ interface Props {
   onSuccess?: (transactionCode: string) => void;
 }
 
-type Step = "phone" | "sending" | "pin" | "verifying" | "success";
+type Step = "phone" | "sending" | "success" | "failed";
 
 export const MpesaDialog = ({ open, onOpenChange, amount, reference, onSuccess }: Props) => {
   const { formatPrice } = useAppSettings();
+  const { profile } = useStoreContent();
   const [step, setStep] = useState<Step>("phone");
   const [phone, setPhone] = useState("");
-  const [pin, setPin] = useState("");
   const [txCode, setTxCode] = useState("");
+  const [error, setError] = useState("");
+  const apiBase = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "http://localhost:8080";
 
   useEffect(() => {
     if (!open) {
       setTimeout(() => {
         setStep("phone");
         setPhone("");
-        setPin("");
         setTxCode("");
+        setError("");
       }, 200);
     }
   }, [open]);
 
-  const handlePhoneSubmit = (e: React.FormEvent) => {
+  const handlePhoneSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleaned = phone.replace(/\D/g, "");
     if (cleaned.length < 9) return;
-    setStep("sending");
-    setTimeout(() => setStep("pin"), 1800);
-  };
 
-  const handlePinSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (pin.length !== 4) return;
-    setStep("verifying");
-    setTimeout(() => {
-      const code = `Q${Math.random().toString(36).slice(2, 6).toUpperCase()}${Math.floor(1000 + Math.random() * 9000)}`;
-      setTxCode(code);
+    setError("");
+    setStep("sending");
+
+    try {
+      const response = await fetch(`${apiBase}/payments/mpesa/stk-push`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          phone: cleaned,
+          amount,
+          reference,
+          transactionDesc: `Payment to ${profile.storeName}`,
+        }),
+      });
+
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+        checkoutRequestId?: string;
+      };
+
+      if (!response.ok || !payload.ok || !payload.checkoutRequestId) {
+        setError(payload.error || "Failed to send STK push request.");
+        setStep("failed");
+        return;
+      }
+
+      setTxCode(payload.checkoutRequestId);
       setStep("success");
-      onSuccess?.(code);
-    }, 1800);
+      onSuccess?.(payload.checkoutRequestId);
+    } catch {
+      setError("Could not reach payment server. Confirm API server is running.");
+      setStep("failed");
+    }
   };
 
   return (
@@ -78,8 +101,8 @@ export const MpesaDialog = ({ open, onOpenChange, amount, reference, onSuccess }
           </div>
           <div className="text-right">
             <div className="text-[11px] text-muted-foreground uppercase tracking-wide font-bold">Pay to</div>
-            <div className="font-bold">{MERCHANT_NUMBER}</div>
-            <div className="text-[11px] text-muted-foreground">{MERCHANT_NAME}</div>
+            <div className="font-bold">{profile.mpesaMerchant}</div>
+            <div className="text-[11px] text-muted-foreground">{profile.mpesaName}</div>
           </div>
         </div>
 
@@ -110,10 +133,10 @@ export const MpesaDialog = ({ open, onOpenChange, amount, reference, onSuccess }
               <div className="text-xs text-muted-foreground">Reference: <span className="font-mono">{reference}</span></div>
             )}
             <Button type="submit" className="w-full bg-emerald-500 hover:bg-emerald-600 h-11" data-testid="button-mpesa-send">
-              Send STK Push
+              Send Real STK Push
             </Button>
             <p className="text-[10px] text-center text-muted-foreground flex items-center justify-center gap-1">
-              <Shield className="h-3 w-3" /> Simulated for demo. No real money is transferred.
+              <Shield className="h-3 w-3" /> Your PIN is entered on your phone prompt, not on this website.
             </p>
           </form>
         )}
@@ -121,44 +144,21 @@ export const MpesaDialog = ({ open, onOpenChange, amount, reference, onSuccess }
         {step === "sending" && (
           <div className="py-8 flex flex-col items-center text-center gap-3">
             <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
-            <div className="font-bold">Sending STK Push to +254 {phone}</div>
-            <div className="text-xs text-muted-foreground">Pay to {MERCHANT_NUMBER} ({MERCHANT_NAME})</div>
+            <div className="font-bold">Sending STK Push to +254 {phone.replace(/^0/, "")}</div>
+            <div className="text-xs text-muted-foreground">Pay to {profile.mpesaMerchant} ({profile.mpesaName})</div>
           </div>
         )}
 
-        {step === "pin" && (
-          <form onSubmit={handlePinSubmit} className="space-y-3">
-            <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 p-4">
-              <div className="text-xs font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400 mb-1">M-PESA Prompt</div>
-              <div className="text-sm leading-relaxed">
-                Pay {formatPrice(amount)} to <strong>{MERCHANT_NUMBER}</strong> ({MERCHANT_NAME}). Enter M-PESA PIN to authorise.
-              </div>
+        {step === "failed" && (
+          <div className="py-4 flex flex-col items-center text-center gap-3">
+            <div className="w-16 h-16 rounded-full bg-red-500 text-white flex items-center justify-center">
+              <AlertTriangle className="h-8 w-8" />
             </div>
-            <div>
-              <label className="text-xs font-medium text-muted-foreground mb-1 block">Enter your M-Pesa PIN</label>
-              <Input
-                type="password"
-                inputMode="numeric"
-                maxLength={4}
-                value={pin}
-                onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
-                placeholder="● ● ● ●"
-                className="text-center text-2xl tracking-[0.5em] h-12 font-bold"
-                data-testid="input-mpesa-pin"
-                autoFocus
-              />
-            </div>
-            <Button type="submit" disabled={pin.length !== 4} className="w-full bg-emerald-500 hover:bg-emerald-600 h-11" data-testid="button-mpesa-confirm">
-              Authorize Payment
+            <div className="font-display font-extrabold text-xl">STK Request Failed</div>
+            <div className="text-sm text-muted-foreground">{error}</div>
+            <Button variant="outline" onClick={() => setStep("phone")} className="w-full mt-2 h-11">
+              Try Again
             </Button>
-          </form>
-        )}
-
-        {step === "verifying" && (
-          <div className="py-8 flex flex-col items-center text-center gap-3">
-            <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
-            <div className="font-bold">Verifying payment...</div>
-            <div className="text-xs text-muted-foreground">Please wait</div>
           </div>
         )}
 
@@ -169,9 +169,9 @@ export const MpesaDialog = ({ open, onOpenChange, amount, reference, onSuccess }
             </div>
             <div className="font-display font-extrabold text-xl">Payment Successful!</div>
             <div className="text-sm text-muted-foreground">
-              Confirmed. <strong>{formatPrice(amount)}</strong> sent to {MERCHANT_NAME}.
+              STK request accepted for <strong>{formatPrice(amount)}</strong> to {profile.mpesaName}. Complete on your phone.
             </div>
-            <div className="text-xs font-mono bg-muted/60 px-3 py-1.5 rounded">M-Pesa Code: {txCode}</div>
+            <div className="text-xs font-mono bg-muted/60 px-3 py-1.5 rounded">Checkout Request ID: {txCode}</div>
             <Button onClick={() => onOpenChange(false)} className="w-full mt-2 h-11" data-testid="button-mpesa-done">
               Done
             </Button>

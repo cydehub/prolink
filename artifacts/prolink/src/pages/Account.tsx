@@ -74,15 +74,15 @@ export const AccountPage = () => {
                     </div>
                     <div className="space-y-2">
                       {o.items.map((it) => (
-                        <div key={it.productId} className="flex gap-3 items-center text-sm">
+                        <div key={it.product.id} className="flex gap-3 items-center text-sm">
                           <div className="w-12 h-12 rounded-md overflow-hidden product-img shrink-0">
-                            <img src={it.image} alt="" className="w-full h-full object-cover" />
+                            <img src={it.product.images[0]} alt="" className="w-full h-full object-cover" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <div className="font-medium line-clamp-1">{it.name}</div>
+                            <div className="font-medium line-clamp-1">{it.product.name}</div>
                             <div className="text-xs text-muted-foreground">Qty {it.quantity}</div>
                           </div>
-                          <div className="font-bold">{formatPrice(it.price * it.quantity)}</div>
+                          <div className="font-bold">{formatPrice(it.product.price * it.quantity)}</div>
                         </div>
                       ))}
                     </div>

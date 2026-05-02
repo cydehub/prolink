@@ -1,9 +1,10 @@
 import { useRoute, Link } from "wouter";
 import { Calendar, Clock, ArrowLeft } from "lucide-react";
-import { blogPosts } from "@/data/blog";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 export const BlogPostPage = () => {
   const [, params] = useRoute("/blog/:slug");
+  const { blogPosts } = useStoreContent();
   const post = blogPosts.find((p) => p.slug === params?.slug);
   if (!post) {
     return (

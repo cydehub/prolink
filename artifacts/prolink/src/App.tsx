@@ -13,6 +13,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { AdminAuthProvider } from "@/contexts/AdminAuthContext";
 import { ProductsProvider } from "@/contexts/ProductsContext";
 import { OrdersProvider } from "@/contexts/OrdersContext";
+import { StoreContentProvider } from "@/contexts/StoreContentContext";
 
 import { Layout } from "@/components/layout/Layout";
 
@@ -25,6 +26,7 @@ import { WishlistPage } from "@/pages/Wishlist";
 import { ComparePage } from "@/pages/Compare";
 import { LoginPage } from "@/pages/Login";
 import { RegisterPage } from "@/pages/Register";
+import { VerifyEmailPage } from "@/pages/VerifyEmail";
 import { AccountPage } from "@/pages/Account";
 import { SearchPage } from "@/pages/Search";
 import { DealsPage } from "@/pages/Deals";
@@ -86,6 +88,7 @@ const Router = () => {
         <Route path="/compare" component={ComparePage} />
         <Route path="/login" component={LoginPage} />
         <Route path="/register" component={RegisterPage} />
+        <Route path="/verify-email" component={VerifyEmailPage} />
         <Route path="/account" component={AccountPage} />
         <Route path="/search" component={SearchPage} />
         <Route path="/deals" component={DealsPage} />
@@ -110,19 +113,21 @@ function App() {
         <AppSettingsProvider>
           <AuthProvider>
             <AdminAuthProvider>
-              <ProductsProvider>
-                <OrdersProvider>
-                  <CartProvider>
-                    <WishlistProvider>
-                      <CompareProvider>
-                        <ScrollToTop />
-                        <Router />
-                        <Toaster />
-                      </CompareProvider>
-                    </WishlistProvider>
-                  </CartProvider>
-                </OrdersProvider>
-              </ProductsProvider>
+              <StoreContentProvider>
+                <ProductsProvider>
+                  <OrdersProvider>
+                    <CartProvider>
+                      <WishlistProvider>
+                        <CompareProvider>
+                          <ScrollToTop />
+                          <Router />
+                          <Toaster />
+                        </CompareProvider>
+                      </WishlistProvider>
+                    </CartProvider>
+                  </OrdersProvider>
+                </ProductsProvider>
+              </StoreContentProvider>
             </AdminAuthProvider>
           </AuthProvider>
         </AppSettingsProvider>

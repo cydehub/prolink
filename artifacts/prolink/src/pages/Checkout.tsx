@@ -11,6 +11,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
 import { useOrders } from "@/contexts/OrdersContext";
 import { useAuth } from "@/contexts/AuthContext";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 import { useToast } from "@/hooks/use-toast";
 import { MpesaDialog } from "@/components/MpesaDialog";
 
@@ -21,9 +22,9 @@ const counties = [
 export const CheckoutPage = () => {
   const { items, subtotal, clearCart } = useCart();
   const { formatPrice } = useAppSettings();
-  const { addOrder } = useOrders();
+  const { createOrder } = useOrders();
   const { user } = useAuth();
-  const [, setLocation] = useLocation();
+  const { profile } = useStoreContent();
   const { toast } = useToast();
 
   const [form, setForm] = useState({
@@ -37,7 +38,7 @@ export const CheckoutPage = () => {
   });
   const [payment, setPayment] = useState("mpesa");
   const [mpesaOpen, setMpesaOpen] = useState(false);
-  const [done, setDone] = useState<{ orderId: string; tx?: string } | null>(null);
+  const [done, setDone] = useState<{ reference: string; tx?: string } | null>(null);
 
   const delivery = form.county === "Nairobi" ? (subtotal > 50000 ? 0 : 300) : 600;
   const total = subtotal + delivery;
@@ -52,27 +53,31 @@ export const CheckoutPage = () => {
   }
 
   const placeOrder = (txCode?: string) => {
-    const orderId = `PRO-${Date.now().toString().slice(-7)}`;
-    addOrder({
-      id: orderId,
-      items: items.map((it) => ({
-        productId: it.product.id,
-        name: it.product.name,
-        price: it.product.price,
-        quantity: it.quantity,
-        image: it.product.images[0],
-      })),
-      customer: form,
-      payment,
-      mpesaCode: txCode,
+    const created = createOrder({
+      items,
+      customer: {
+        name: form.fullName,
+        phone: form.phone,
+        email: form.email,
+        county: form.county,
+        town: form.city,
+        address: form.address,
+        notes: form.notes,
+      },
+      payment: payment as "mpesa" | "card" | "bank" | "cod",
+      paymentMeta: payment === "mpesa" && txCode
+        ? {
+            mpesaCheckoutRequestId: txCode,
+            mpesaStatus: "pending",
+            mpesaResultDesc: "STK push sent. Awaiting Safaricom callback.",
+          }
+        : undefined,
       subtotal,
       delivery,
       total,
-      status: "pending",
-      createdAt: Date.now(),
     });
     clearCart();
-    setDone({ orderId, tx: txCode });
+    setDone({ reference: created.reference, tx: txCode });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -94,10 +99,10 @@ export const CheckoutPage = () => {
         <h1 className="font-display text-3xl font-extrabold mb-2">Order Placed Successfully!</h1>
         <p className="text-muted-foreground mb-4">Thank you for shopping with Prolink. We will contact you shortly to confirm delivery.</p>
         <div className="bg-card border rounded-2xl p-5 text-left space-y-2 mb-6">
-          <div className="flex justify-between"><span className="text-muted-foreground">Order ID</span><span className="font-mono font-bold">{done.orderId}</span></div>
+          <div className="flex justify-between"><span className="text-muted-foreground">Order ID</span><span className="font-mono font-bold">{done.reference}</span></div>
           <div className="flex justify-between"><span className="text-muted-foreground">Total</span><span className="font-bold">{formatPrice(total)}</span></div>
           {done.tx && (
-            <div className="flex justify-between"><span className="text-muted-foreground">M-Pesa Code</span><span className="font-mono font-bold">{done.tx}</span></div>
+            <div className="flex justify-between"><span className="text-muted-foreground">Checkout Request ID</span><span className="font-mono font-bold">{done.tx}</span></div>
           )}
         </div>
         <div className="flex gap-3 justify-center">
@@ -158,7 +163,7 @@ export const CheckoutPage = () => {
             <h2 className="font-bold text-lg mb-4">Payment Method</h2>
             <RadioGroup value={payment} onValueChange={setPayment} className="space-y-3">
               {[
-                { v: "mpesa", icon: Smartphone, label: "M-Pesa STK Push", desc: "Pay instantly via M-Pesa to 0116210895", color: "text-emerald-600" },
+                { v: "mpesa", icon: Smartphone, label: "M-Pesa STK Push", desc: `Pay instantly via M-Pesa to ${profile.mpesaMerchant}`, color: "text-emerald-600" },
                 { v: "card", icon: CreditCard, label: "Credit / Debit Card", desc: "Visa, Mastercard, Amex", color: "text-blue-600" },
                 { v: "bank", icon: Building2, label: "Bank Transfer", desc: "KCB, Equity, Co-op direct deposit", color: "text-purple-600" },
                 { v: "cod", icon: Truck, label: "Pay on Delivery", desc: "Cash on delivery (Nairobi only)", color: "text-amber-600" },

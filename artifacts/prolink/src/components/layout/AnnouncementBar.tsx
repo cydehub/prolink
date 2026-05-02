@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Truck, Phone, Shield } from "lucide-react";
 import { useAppSettings } from "@/contexts/AppSettingsContext";
+import { useStoreContent } from "@/contexts/StoreContentContext";
 
 const messages = [
   { icon: Truck, key: "promo.deliveryNairobi" as const },
@@ -10,6 +11,7 @@ const messages = [
 
 export const AnnouncementBar = () => {
   const { t } = useAppSettings();
+  const { profile } = useStoreContent();
   const [idx, setIdx] = useState(0);
   useEffect(() => {
     const i = setInterval(() => setIdx((p) => (p + 1) % messages.length), 4500);
@@ -25,10 +27,9 @@ export const AnnouncementBar = () => {
           <span className="truncate font-medium">{t(Active.key)}</span>
         </div>
         <div className="hidden md:flex items-center gap-5 text-primary-foreground/80">
-          <a href="tel:+254712345678" className="hover:text-white">Call: 0712 345 678</a>
-          <a href="mailto:sales@prolink.co.ke" className="hover:text-white">sales@prolink.co.ke</a>
+          <a href={`tel:${profile.whatsapp}`} className="hover:text-white">Call: {profile.phone}</a>
+          <a href={`mailto:${profile.salesEmail}`} className="hover:text-white">{profile.salesEmail}</a>
           <a href="/blog" className="hover:text-white">Blog</a>
-          <a href="/admin/login" className="hover:text-white">Admin</a>
         </div>
       </div>
     </div>
